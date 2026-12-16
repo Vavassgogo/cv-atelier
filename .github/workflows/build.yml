@@ -52,8 +52,17 @@ jobs:
           for v in CSC_LINK CSC_KEY_PASSWORD APPLE_ID APPLE_APP_SPECIFIC_PASSWORD APPLE_TEAM_ID; do
             if [ -n "${!v}" ]; then echo "$v=${!v}" >> "$GITHUB_ENV"; fi
           done
-          if [ -z "$CSC_LINK" ]; then echo "CSC_IDENTITY_AUTO_DISCOVERY=false" >> "$GITHUB_ENV"; fi
-      - run: npm run ${{ matrix.script }}
+          # No certificate: sign the macOS app ad hoc so that Apple silicon Macs will run it.
+          if [ -z "$CSC_LINK" ] && [ "$RUNNER_OS" = "macOS" ]; then echo "EB_EXTRA=--config scripts/electron-builder.adhoc.cjs" >> "$GITHUB_ENV"; fi
+      - run: npm run ${{ matrix.script }} -- $EB_EXTRA
+        shell: bash
+      - name: Verify the macOS signature
+        if: runner.os == 'macOS'
+        run: |
+          for app in dist/mac*/*.app; do
+            codesign --verify --deep --strict --verbose=2 "$app"
+            codesign -dv "$app" 2>&1 | grep -E "^(Identifier|Signature|CodeDirectory|TeamIdentifier)"
+          done
       - uses: actions/upload-artifact@v4
         with:
           name: installers-${{ matrix.os }}

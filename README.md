@@ -23,7 +23,7 @@ Nothing leaves your computer except the engine's one-time download of fonts and 
 Download the installer for your system from the Releases page.
 
 - **Windows**: run the `.exe`, or unzip the portable `.zip` and start `CV Atelier.exe`. Unsigned builds show a SmartScreen notice: choose *More info*, then *Run anyway*.
-- **macOS**: open the `.dmg` and drag the app to Applications. Unsigned builds must be opened once with right-click, *Open*.
+- **macOS**: open the `.dmg` and drag the app to Applications. The app is not notarised by Apple, so the first launch is blocked. Open **System Settings → Privacy & Security**, scroll to the message about CV Atelier and click **Open Anyway**. This is needed once. Alternatively, run `xattr -cr "/Applications/CV Atelier.app"` in Terminal.
 
 The first PDF build needs an internet connection and can take a minute while the engine fetches fonts and packages. Later builds work offline.
 

@@ -1,7 +1,7 @@
 {
   "name": "cv-atelier",
   "productName": "CV Atelier",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Desktop app that builds ATS-readable LaTeX CVs through a simple form. No LaTeX knowledge required.",
   "author": "Vassili Steimle",
   "license": "MIT",
