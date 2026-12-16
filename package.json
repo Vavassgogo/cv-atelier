@@ -1,0 +1,93 @@
+{
+  "name": "cv-atelier",
+  "productName": "CV Atelier",
+  "version": "1.0.0",
+  "description": "Desktop app that builds ATS-readable LaTeX CVs through a simple form. No LaTeX knowledge required.",
+  "author": "Vassili Steimle",
+  "license": "MIT",
+  "type": "module",
+  "main": "src/main/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test tests/*.test.js",
+    "fetch-engine": "node scripts/fetch-tectonic.mjs",
+    "dist": "npm run fetch-engine && electron-builder --publish never",
+    "dist:win": "node scripts/fetch-tectonic.mjs win32 x64 && electron-builder --win --x64 --publish never",
+    "dist:mac": "node scripts/fetch-tectonic.mjs darwin arm64 && node scripts/fetch-tectonic.mjs darwin x64 && electron-builder --mac --arm64 --x64 --publish never",
+    "verify": "node scripts/verify-templates.mjs",
+    "smoke": "node scripts/smoke.mjs"
+  },
+  "dependencies": {
+    "pdfjs-dist": "6.5.438"
+  },
+  "devDependencies": {
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0",
+    "playwright-core": "1.66.0"
+  },
+  "build": {
+    "appId": "io.github.cvatelier.app",
+    "productName": "CV Atelier",
+    "files": [
+      "src/**/*",
+      "package.json",
+      "!node_modules/pdfjs-dist/{legacy,types,web,image_decoders,cmaps,iccs,standard_fonts}/**",
+      "!node_modules/pdfjs-dist/build/*.map",
+      "!node_modules/pdfjs-dist/build/{pdf.mjs,pdf.worker.mjs,pdf.sandbox.mjs,pdf.sandbox.min.mjs,pdf.renderer.mjs,pdf.renderer.min.mjs}",
+      "!**/*.md",
+      "!node_modules/@napi-rs/**"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "fileAssociations": [
+      {
+        "ext": "cvproj",
+        "name": "CV Atelier project",
+        "role": "Editor"
+      }
+    ],
+    "extraResources": [
+      {
+        "from": "resources/bin/${os}-${arch}",
+        "to": "bin"
+      }
+    ],
+    "mac": {
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "category": "public.app-category.productivity"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Office"
+    },
+    "asar": true,
+    "artifactName": "CV-Atelier-${version}-${os}-${arch}.${ext}"
+  }
+}

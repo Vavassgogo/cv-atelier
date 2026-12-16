@@ -1,0 +1,6 @@
+node_modules/
+dist/
+resources/bin/
+smoke-out/
+verify-out/
+.DS_Store
