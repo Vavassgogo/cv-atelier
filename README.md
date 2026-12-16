@@ -42,7 +42,7 @@ npm run dist:win       # Windows installer (run on Windows)
 npm run dist:mac       # macOS dmg for Apple silicon and Intel (run on macOS)
 ```
 
-`.github/workflows/build.yml` runs the tests on every push. Pushing a tag such as `v1.2.3` (or running the workflow manually) also builds both installers on GitHub's Windows and macOS runners and attaches them to a draft release. Add the signing secrets named in the workflow to produce signed, notarised builds.
+`.github/workflows/build.yml` runs the tests on every push. Pushing a tag such as `v1.2.3` (or running the workflow manually) also builds both installers on GitHub's Windows and macOS runners and attaches them to the release for that tag. Add the signing secrets named in the workflow to produce signed, notarised builds.
 
 ## How the ATS safety is enforced
 

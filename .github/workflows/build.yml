@@ -72,4 +72,5 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { path: artifacts, merge-multiple: true }
       - uses: softprops/action-gh-release@v2
-        with: { files: 'artifacts/*', draft: true }
+        # Attaches the installers to the release for this tag (creating the release if it does not exist yet).
+        with: { files: 'artifacts/*' }
